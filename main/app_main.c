@@ -1,7 +1,3 @@
-/*
- * SmartRoomClimate - Smart Room Climate & Mold-Guard Controller
- * ESP32-C3 + ESP-IDF + FreeRTOS + ESP RainMaker (+ Insights, OTA, Schedules, Voice, Push Alerts)
- */
 #include <string.h>
 #include <math.h>
 #include <stdio.h>
@@ -39,7 +35,7 @@
 
 static const char *TAG = "smart_climate";
 
-/* ---------- shared state ---------- */
+//shared state
 typedef struct { sample_t s; bool have, ac, dehum, alert; room_mode_t mode; } snap_t;
 typedef struct { uint8_t mask; float temp, rh; } notify_t;
 typedef enum { CMD_AC, CMD_DEHUM, CMD_HOME, CMD_AC_THRESH } cmd_kind_t;
@@ -65,7 +61,7 @@ static lv_obj_t *g_label;
 
 static uint32_t now_ms(void) { return (uint32_t)(esp_timer_get_time() / 1000); }
 
-/* ================= Task 1: Sensor Reading ================= */
+//Task 1: Sensor Reading
 static void sample_timer_cb(void *arg) { xTaskNotifyGive(h_sensor); }
 
 static void sensor_task(void *arg)
@@ -88,7 +84,7 @@ static void sensor_task(void *arg)
     }
 }
 
-/* ================= Task 2: Cloud Communication ================= */
+//Task 2: Cloud Communication
 static void report_bool(esp_rmaker_param_t *p, bool v) { esp_rmaker_param_update_and_report(p, esp_rmaker_bool(v)); }
 static void report_f(esp_rmaker_param_t *p, float v) { esp_rmaker_param_update_and_report(p, esp_rmaker_float(roundf(v * 10) / 10)); }
 
@@ -111,7 +107,7 @@ static void cloud_task(void *arg)
     }
 }
 
-/* ================= Task 3: Push Notifications ================= */
+//Task 3: Push Notifications
 static void notify_task(void *arg)
 {
     notify_t n;
@@ -132,7 +128,7 @@ static void notify_task(void *arg)
     }
 }
 
-/* ================= Task 4: App / Voice / Schedule Commands ================= */
+//Task 4: App / Voice / Schedule Commands
 static void command_task(void *arg)
 {
     cmd_t c;
@@ -148,7 +144,7 @@ static void command_task(void *arg)
     }
 }
 
-/* ================= Control & Actuators ================= */
+//Control & Actuators
 static void control_task(void *arg)
 {
     for (;;) {
@@ -172,7 +168,7 @@ static void control_task(void *arg)
     }
 }
 
-/* ================= OLED Display ================= */
+// OLED Display
 static void display_task(void *arg)
 {
     snap_t s;
@@ -232,7 +228,7 @@ static void display_init(void)
     }
 }
 
-/* ================= Connectivity Recovery ================= */
+// Connectivity Recovery
 static bool has_credentials(void)
 {
     wifi_config_t c;
@@ -278,7 +274,7 @@ static void connectivity_task(void *arg)
     }
 }
 
-/* ================= Physical Buttons ================= */
+//Physical Buttons
 static void IRAM_ATTR btn_isr(void *arg) { uint32_t g = (uint32_t)arg; xQueueSendFromISR(q_btn, &g, NULL); }
 
 static void button_task(void *arg)
@@ -304,7 +300,7 @@ static void button_task(void *arg)
     }
 }
 
-/* ================= RainMaker Write Callback ================= */
+//RainMaker Write Callback
 static esp_err_t write_cb(const esp_rmaker_device_t *dev, const esp_rmaker_param_t *param,
                           const esp_rmaker_param_val_t val, void *priv, esp_rmaker_write_ctx_t *ctx)
 {
@@ -340,7 +336,7 @@ static esp_rmaker_device_t *add_switch(esp_rmaker_node_t *node, const char *name
 
 void app_main(void)
 {
-    /* GPIO */
+    //GPIO
     gpio_config_t out = { .pin_bit_mask = BIT(PIN_LED_AC) | BIT(PIN_LED_DEHUM) | BIT(PIN_LED_ALERT), .mode = GPIO_MODE_OUTPUT };
     gpio_config(&out);
     gpio_config_t in = { .pin_bit_mask = BIT(PIN_BTN_WIFI) | BIT(PIN_BTN_MODE), .mode = GPIO_MODE_INPUT,
@@ -350,7 +346,7 @@ void app_main(void)
     esp_err_t e = nvs_flash_init();
     if (e == ESP_ERR_NVS_NO_FREE_PAGES || e == ESP_ERR_NVS_NEW_VERSION_FOUND) { nvs_flash_erase(); nvs_flash_init(); }
 
-    /* RTOS objects */
+    //RTOS objects
     climate_init(&g_room);
     g_mtx = xSemaphoreCreateMutex();
     g_ctl_ev = xEventGroupCreate(); g_net_ev = xEventGroupCreate();
@@ -370,12 +366,12 @@ void app_main(void)
     gpio_isr_handler_add(PIN_BTN_WIFI, btn_isr, (void *)PIN_BTN_WIFI);
     gpio_isr_handler_add(PIN_BTN_MODE, btn_isr, (void *)PIN_BTN_MODE);
 
-    /* RainMaker node + devices */
+    //RainMaker node + devices
     esp_rmaker_config_t rc = { .enable_time_sync = true };
     esp_rmaker_node_t *node = esp_rmaker_node_init(&rc, "SmartRoomClimate", "Room Climate Controller");
     esp_rmaker_device_t *ac_dev = add_switch(node, "Air Con", CMD_AC, false, &p_ac);
 
-    /* Adjustable AC Trigger Temperature Slider */
+    //Adjustable AC Trigger Temperature Slider 
     p_thresh = esp_rmaker_param_create(
         "AC Trigger Temp", "custom.param.ac_thresh",
         esp_rmaker_float(T_AC_DEFAULT), PROP_FLAG_READ | PROP_FLAG_WRITE | PROP_FLAG_PERSIST);
@@ -391,17 +387,17 @@ void app_main(void)
     p_hum = add_sensor_param(clim, "Humidity", "custom.param.humidity", 0);
     p_hi  = add_sensor_param(clim, "Heat Index", "custom.param.heatindex", 0);
 
-    esp_rmaker_ota_enable_default();                         /* Task 5: OTA */
+    esp_rmaker_ota_enable_default();                         //Task 5: OTA
     esp_rmaker_timezone_service_enable();
-    esp_rmaker_schedule_enable();                            /* Enables Schedules tab in RainMaker app */
+    esp_rmaker_schedule_enable();                            //Enables Schedules tab support in RainMaker app
     app_insights_enable();
     esp_rmaker_start();
 
-    /* Re-apply persisted slider value */
+    //Re-apply persisted slider value
     const esp_rmaker_param_val_t *tv = esp_rmaker_param_get_val(p_thresh);
     if (tv) { cmd_t c = { CMD_AC_THRESH, false, tv->val.f }; xQueueSend(q_cmd, &c, 0); }
 
-    /* Tasks */
+    //Tasks
     h_sensor = NULL;
     xTaskCreate(sensor_task, "sensor", 3072, NULL, 5, &h_sensor);
     xTaskCreate(cloud_task, "cloud", 4096, NULL, 4, NULL);
