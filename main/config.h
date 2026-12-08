@@ -4,8 +4,8 @@
 #define PIN_DHT        4
 #define PIN_SDA        6
 #define PIN_SCL        7
-#define PIN_LED_AC     0   // Green LED: Air-con
-#define PIN_LED_DEHUM  1   // Yellow LED: Dehumidifier
+#define PIN_LED_AC     0   // Blue LED: Air-con
+#define PIN_LED_DEHUM  1   // Green LED: Dehumidifier
 #define PIN_LED_ALERT  3   // Red LED: Critical alert
 #define PIN_BTN_WIFI   10  // Wi-Fi reset / re-handshake
 #define PIN_BTN_MODE   5   // Home / Away toggle
