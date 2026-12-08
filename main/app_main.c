@@ -54,7 +54,7 @@ static TaskHandle_t h_sensor;
 #define EV_LOST   BIT2
 #define EV_KICK   BIT3
 
-#define WIFI_TX_POWER_QDBM  34   /* 8.5 dBm: SuperMini antenna fix */
+#define WIFI_TX_POWER_QDBM  34   //8.5 dBm: SuperMini antenna fix
 
 static esp_rmaker_param_t *p_ac, *p_deh, *p_mode, *p_temp, *p_hum, *p_hi, *p_thresh;
 static lv_obj_t *g_label;
