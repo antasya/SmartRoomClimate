@@ -2,7 +2,7 @@
 
 An ESP32-C3 room climate and mold-guard controller built with ESP-IDF and FreeRTOS, integrated with ESP RainMaker, Espressif Insights, Google Assistant, and Over-the-Air (OTA) updates.
 
-**Live Project Report:** [https://antasya.github.io/SmartRoomClimate/](https://antasya.github.io/SmartRoomClimate/)
+**Live Project Report:** [https://smartroomclimate.netlify.app/](https://smartroomclimate.netlify.app/)
 
 ---
 
