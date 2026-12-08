@@ -7,11 +7,11 @@ An ESP32-C3 room climate and mold-guard controller built with ESP-IDF and FreeRT
 ---
 
 ## Overview
-Tropical indoor environments frequently experience high relative humidity (>75% RH) alongside fluctuating temperatures, leading to mold growth or wasted air-conditioning energy when rooms are unoccupied. **SmartRoomClimate** monitors temperature, relative humidity, and calculated heat index in real time, applying hysteresis-based automation and Home/Away occupancy logic while keeping cloud telemetry, local OLED status, and push alerts decoupled across FreeRTOS tasks.
+Tropical indoor environments in Malaysia frequently experience high relative humidity (>75% RH) alongside fluctuating temperatures, leading to mold growth or wasted air-conditioning energy when rooms are unoccupied. **SmartRoomClimate** monitors temperature, relative humidity, and calculated heat index in real time, applying hysteresis-based automation and Home/Away toggle while keeping cloud telemetry, local OLED status, and push alerts decoupled across FreeRTOS tasks.
 
 ## Key Features
-* **Hysteresis Climate & Mold-Guard Control:** Automatically triggers Air Con cooling (configurable threshold via app slider) and Dehumidifier control (`>75%` ON / `<65%` OFF), while enforcing energy-saving AC lockout in `AWAY` mode without disabling mold protection.
-* **Event-Driven FreeRTOS Architecture:** Separates periodic sensor sampling, control evaluation, cloud telemetry, push notifications, OLED rendering, Wi-Fi auto-recovery, and GPIO button interrupts using queues, mutexes, and event groups (zero blocking `vTaskDelay` calls).
+* **Hysteresis Climate & Mold-Guard Control:** Automatically triggers Air Con cooling (configurable threshold via app slider) and Dehumidifier control (`>75%` ON / `<72%` OFF), while enforcing energy-saving AC lockout in `AWAY` mode without disabling dehumidifier for mold protection.
+* **Event-Driven FreeRTOS Architecture:** Separates periodic sensor sampling, control evaluation, cloud telemetry, push notifications, OLED rendering, Wi-Fi auto-recovery, and GPIO button interrupts using queues, mutexes, and event groups.
 * **ESP RainMaker & Voice Control:** Remote monitoring, switches, threshold slider, and local flash schedules via the RainMaker mobile app, plus hands-free voice commands through Google Assistant.
 * **Push Alerts & Espressif Insights:** Sustained high-humidity (`>80% RH`) and abnormal-temperature alerts with latch/cooldown anti-spam protection, paired with live cloud diagnostics and heap/telemetry analytics on Espressif Insights.
 * **Wireless OTA Updates:** Remote firmware upgrades pushed directly from the RainMaker dashboard over HTTPS using the mbedTLS certificate bundle.
@@ -32,7 +32,6 @@ Tropical indoor environments frequently experience high relative humidity (>75% 
 
 ```text
 SmartRoomClimate/
-├── docs/                  # GitHub Pages web report (index.html + assets/)
 ├── main/
 │   ├── app_main.c         # FreeRTOS tasks, LVGL OLED driver, RainMaker & OTA setup
 │   ├── climate_logic.c    # Heat index formula, hysteresis & Home/Away state machine
