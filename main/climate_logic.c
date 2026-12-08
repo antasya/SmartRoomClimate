@@ -15,7 +15,7 @@ void climate_set_ac_thresh(room_t *r, float thresh_c) {
     r->ac_thresh = thresh_c;
 }
 
-/* NOAA/Rothfusz heat index, input/output in Celsius */
+// NOAA/Rothfusz heat index, input/output in Celsius
 float climate_heat_index_c(float tc, float rh)
 {
     float t = tc * 9.0f / 5.0f + 32.0f;
@@ -36,26 +36,26 @@ void climate_set_manual_dehum(room_t *r, bool on) { r->dehum = on; r->dehum_ovr 
 void climate_set_mode(room_t *r, room_mode_t m)
 {
     r->mode = m;
-    if (m == MODE_AWAY) { r->ac = false; r->ac_ovr = false; }  /* Eco: AC locked OFF */
+    if (m == MODE_AWAY) { r->ac = false; r->ac_ovr = false; }  //Eco: AC locked OFF
 }
 
 uint8_t climate_eval(room_t *r, const sample_t *s, uint32_t now)
 {
     uint8_t alerts = 0;
 
-    /* --- AC: auto on T > ac_thresh (off < ac_thresh - T_AC_HYST). Away mode locks auto-AC off. --- */
+    // AC: auto on T > ac_thresh (off < ac_thresh - T_AC_HYST). Away mode locks auto-AC off
     float t_off = r->ac_thresh - T_AC_HYST;
     bool want_ac = r->ac_auto ? (s->temp > t_off) : (s->temp > r->ac_thresh);
     if (r->mode == MODE_AWAY) want_ac = false;
     if (want_ac != r->ac_auto) { r->ac_auto = want_ac; r->ac_ovr = false; r->ac = want_ac; }
     else if (!r->ac_ovr)       { r->ac = want_ac; }
 
-    /* --- Dehumidifier: auto on RH>75 (off <72), allowed in BOTH modes --- */
+    //Dehumidifier: auto on RH>75 (off <72), allowed in BOTH modes
     bool want_d = r->dehum_auto ? (s->rh > RH_DEH_OFF) : (s->rh > RH_DEH_ON);
     if (want_d != r->dehum_auto) { r->dehum_auto = want_d; r->dehum_ovr = false; r->dehum = want_d; }
     else if (!r->dehum_ovr)      { r->dehum = want_d; }
 
-    /* --- Alert 1: dehumidifier running yet RH stays > 80% for SUSTAIN_MS --- */
+    //Alert 1: dehumidifier running yet RH stays > 80% for SUSTAIN_MS
     if (r->dehum && s->rh > RH_CRIT) {
         if (!r->rh_high_since_ms) r->rh_high_since_ms = now ? now : 1;
         if (!r->hum_latched && (now - r->rh_high_since_ms) >= SUSTAIN_MS) {
@@ -66,7 +66,7 @@ uint8_t climate_eval(room_t *r, const sample_t *s, uint32_t now)
     }
     if (s->rh < RH_CRIT_CLEAR) r->hum_latched = false;
 
-    /* --- Alert 2: abnormal room temperature --- */
+    //Alert 2: abnormal room temperature
     if (s->temp > T_ABNORMAL && !r->temp_latched) { r->temp_latched = true; alerts |= ALERT_TEMP; }
     if (s->temp < T_ABNORMAL_CLR) r->temp_latched = false;
 
