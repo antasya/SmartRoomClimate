@@ -22,8 +22,8 @@ Tropical indoor environments frequently experience high relative humidity (>75% 
 | :--- | :--- | :--- | :--- |
 | **DHT11 Temp & Humidity Sensor** | DATA | `GPIO4` | 10 kΩ pull-up resistor, 2 s sampling interval |
 | **0.91" SSD1306 OLED (128×32)** | I2C SDA / SCL | `GPIO6` / `GPIO7` | Address `0x3C`, LVGL with `lv_font_unscii_8` |
-| **Air Con Status LED (Green)** | Digital Out | `GPIO0` | 220 Ω current-limiting resistor |
-| **Dehumidifier Status LED (Yellow)** | Digital Out | `GPIO1` | 220 Ω current-limiting resistor |
+| **Air Con Status LED (Blue)** | Digital Out | `GPIO0` | 220 Ω current-limiting resistor |
+| **Dehumidifier Status LED (Green)** | Digital Out | `GPIO1` | 220 Ω current-limiting resistor |
 | **Critical Alert LED (Red)** | Digital Out | `GPIO3` | 220 Ω current-limiting resistor |
 | **Wi-Fi Reset / Re-Handshake Button** | Digital In (ISR) | `GPIO10` | Short press: reconnect; Long press (≥3 s): Wi-Fi reset |
 | **Home / Away Mode Button** | Digital In (ISR) | `GPIO5` | Toggles `HOME` and `AWAY` operating modes |
