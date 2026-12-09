@@ -14,7 +14,7 @@ Tropical indoor environments in Malaysia frequently experience high relative hum
 * **Event-Driven FreeRTOS Architecture:** Separates periodic sensor sampling, control evaluation, cloud telemetry, push notifications, OLED rendering, Wi-Fi auto-recovery, and GPIO button interrupts using queues, mutexes, and event groups.
 * **ESP RainMaker & Voice Control:** Remote monitoring, switches, threshold slider, and local flash schedules via the RainMaker mobile app, plus hands-free voice commands through Amazon Alexa.
 * **Push Alerts & Espressif Insights:** Sustained high-humidity (`>80% RH`) and abnormal-temperature alerts with latch/cooldown anti-spam protection, paired with live cloud diagnostics and heap/telemetry analytics on Espressif Insights.
-* **Wireless OTA Updates:** Remote firmware upgrades pushed directly from the RainMaker dashboard over HTTPS using the mbedTLS certificate bundle.
+* **Wireless OTA Updates:** Remote firmware upgrades pushed directly from the RainMaker dashboard over MQTT.
 
 ## Hardware Pinout (ESP32-C3 SuperMini)
 
