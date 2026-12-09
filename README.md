@@ -12,7 +12,7 @@ Tropical indoor environments in Malaysia frequently experience high relative hum
 ## Key Features
 * **Hysteresis Climate & Mold-Guard Control:** Automatically triggers Air Con cooling (configurable threshold via app slider) and Dehumidifier control (`>75%` ON / `<72%` OFF), while enforcing energy-saving AC lockout in `AWAY` mode without disabling dehumidifier for mold protection.
 * **Event-Driven FreeRTOS Architecture:** Separates periodic sensor sampling, control evaluation, cloud telemetry, push notifications, OLED rendering, Wi-Fi auto-recovery, and GPIO button interrupts using queues, mutexes, and event groups.
-* **ESP RainMaker & Voice Control:** Remote monitoring, switches, threshold slider, and local flash schedules via the RainMaker mobile app, plus hands-free voice commands through Google Assistant.
+* **ESP RainMaker & Voice Control:** Remote monitoring, switches, threshold slider, and local flash schedules via the RainMaker mobile app, plus hands-free voice commands through Amazon Alexa.
 * **Push Alerts & Espressif Insights:** Sustained high-humidity (`>80% RH`) and abnormal-temperature alerts with latch/cooldown anti-spam protection, paired with live cloud diagnostics and heap/telemetry analytics on Espressif Insights.
 * **Wireless OTA Updates:** Remote firmware upgrades pushed directly from the RainMaker dashboard over HTTPS using the mbedTLS certificate bundle.
 
