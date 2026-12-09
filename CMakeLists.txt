@@ -22,5 +22,5 @@ foreach(dir
 endforeach()
 
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
-set(PROJECT_VER "1.2")
+set(PROJECT_VER "1.3")
 project(SmartRoomClimate)
